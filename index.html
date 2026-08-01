@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day, My Love ❤️</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Montserrat, Caveat -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas library untuk unduh photo strip -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosegold: '#e0a9af',
+                        blush: '#fcf0f2',
+                        deeprose: '#881337',
+                        champagne: '#f7e7ce',
+                        velvet: '#4c0519'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        hand: ['Caveat', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #2a0813 40%, #4c0519 100%);
+            min-height: 100vh;
+            color: #fcf0f2;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Ambient Glow & Heartbeat */
+        .heart-pulse {
+            animation: pulse-glow 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(225, 29, 72, 0.6)); }
+            50% { transform: scale(1.12); filter: drop-shadow(0 0 35px rgba(225, 29, 72, 0.95)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(225, 29, 72, 0.6)); }
+        }
+
+        /* 3D Flip Card Effect */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+        
+        .flipper {
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flipper.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .front-face, .back-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .back-face {
+            transform: rotateY(180deg);
+        }
+
+        /* Glassmorphism Styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-paper {
+            background: rgba(253, 242, 244, 0.95);
+            color: #2a0813;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom Scrollbar for Letter */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e0a9af;
+            border-radius: 10px;
+        }
+
+        /* Tape effect */
+        .washi-tape {
+            background: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Smooth Transition Container */
+        .session-container {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        /* Image Blur Overlay Effects */
+        .image-blurred {
+            filter: blur(20px) brightness(0.6);
+            transform: scale(1.05);
+            transition: filter 0.8s ease, transform 0.8s ease;
+        }
+
+        .image-revealed {
+            filter: blur(0px) brightness(1);
+            transform: scale(1);
+            transition: filter 0.8s ease, transform 0.8s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col justify-between min-h-screen relative">
+
+    <!-- Canvas Background untuk Partikel Hati Melayang -->
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Header Control: Audio Button -->
+    <header class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="musicBtn" onclick="toggleAudio()" class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 border border-rose-300/30 text-rose-200 hover:bg-rose-900/40 active:scale-95 transition-all shadow-lg">
+            <i id="musicIcon" class="fas fa-music text-rose-400"></i>
+            <span id="musicText">Putar Musik</span>
+        </button>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-4 sm:p-6 my-auto">
+        
+        <!-- ==========================================
+             SESI 1: ANIMASI HATI DRAMATIS (INTRO)
+             ========================================== -->
+        <section id="session1" class="session-container w-full max-w-md mx-auto text-center flex flex-col items-center justify-center">
+            <div class="glass-card p-6 sm:p-10 rounded-3xl w-full border border-rose-500/20 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Animated Heart SVG -->
+                <div class="my-6 sm:my-8 flex justify-center">
+                    <div class="heart-pulse cursor-pointer" onclick="goToSession(2)">
+                        <svg class="w-28 h-28 sm:w-36 sm:h-36 text-rose-500 filter drop-shadow-lg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs tracking-widest uppercase font-semibold mb-3">
+                    1 Agustus • Special Day
+                </span>
+                
+                <h1 class="text-2xl sm:text-3xl font-serif font-bold text-white mb-2 tracking-wide">
+                    Ada Pesan Spesial Untukmu
+                </h1>
+                
+                <p class="text-rose-200/80 text-xs sm:text-sm font-light mb-8 max-w-xs mx-auto leading-relaxed">
+                    Satu hari khusus untuk merayakan betapa berharganya kamu dalam hidupku.
+                </p>
+
+                <button onclick="goToSession(2)" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-medium text-sm sm:text-base shadow-lg shadow-rose-900/40 transform active:scale-95 transition-all flex items-center justify-center gap-2 group">
+                    <span>Buka Kejutan</span>
+                    <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             SESI 2: UCAPAN SELAMAT (GREETING CARD)
+             ========================================== -->
+        <section id="session2" class="session-container hidden w-full max-w-md sm:max-w-lg mx-auto text-center">
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-rose-300/20 shadow-2xl relative">
+                
+                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-4 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-300 text-xl sm:text-2xl border border-rose-400/30">
+                    <i class="fas fa-crown"></i>
+                </div>
+
+                <p class="text-rose-300 font-serif italic text-sm sm:text-base mb-1">Happy National Girlfriend Day</p>
+                <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mb-4">
+                    Selamat National Girlfriend Day, Sayang! ❤️
+                </h2>
+
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-rose-400 to-transparent mx-auto mb-6"></div>
+
+                <blockquote class="text-rose-100/90 text-xs sm:text-sm font-light leading-relaxed mb-8 italic bg-black/20 p-4 rounded-2xl border border-white/5">
+                    "Terima kasih telah menjadi alasan di balik senyumku setiap hari, menjadi rumah untuk keluh kesahku, dan mengisi hariku dengan begitu banyak kehangatan. Kamu adalah hadiah terbaik yang pernah aku miliki."
+                </blockquote>
+
+                <div class="flex flex-col sm:flex-row gap-3 items-center justify-center">
+                    <button onclick="goToSession(1)" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-rose-200 text-xs sm:text-sm font-medium transition-all active:scale-95">
+                        <i class="fas fa-arrow-left mr-1.5"></i> Kembali
+                    </button>
+                    <button onclick="goToSession(3)" class="w-full sm:w-flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-medium text-xs sm:text-sm shadow-lg shadow-rose-900/30 transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>Mulai Lihat PAP Kamu ➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             SESI 3: REVEAL FOTO SATU PER SATU (PAP REVEAL)
+             ========================================== -->
+        <section id="session3" class="session-container hidden w-full max-w-sm sm:max-w-md mx-auto text-center">
+            <div class="glass-card p-5 sm:p-7 rounded-3xl border border-rose-300/20 shadow-2xl relative">
+                
+                <!-- Counter Indicator -->
+                <div class="flex items-center justify-between mb-4 text-xs font-medium text-rose-300 border-b border-white/10 pb-2">
+                    <span id="papCounterText">Foto 1 dari 3</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-500/30">Spesial PAP ❤️</span>
+                </div>
+
+                <!-- Frame Photo Wrapper -->
+                <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black/40 border-2 border-white/20 shadow-inner mb-5">
+                    
+                    <!-- FOTO 1, 2, 3 (GANTI LINK FOTO KAMU DI SINI DI VS CODE) -->
+                    <img id="papImage1" src="1.jpeg" alt="Foto PAP 1" class="w-full h-full object-cover image-blurred">
+                    <img id="papImage2" src="2.jpeg" alt="Foto PAP 2" class="w-full h-full object-cover image-blurred hidden">
+                    <img id="papImage3" src="3.jpeg" alt="Foto PAP 3" class="w-full h-full object-cover image-blurred hidden">
+
+                    <!-- Overlay Lock / Badge Status -->
+                    <div id="lockOverlay" class="absolute inset-0 bg-black/30 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+                        <div class="w-12 h-12 rounded-full bg-rose-600/80 text-white flex items-center justify-center text-xl mb-2 shadow-lg animate-bounce">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <p class="text-white font-medium text-xs sm:text-sm shadow-sm">Foto Ini Masih Terkunci</p>
+                    </div>
+
+                    <!-- Overlay Loading Animation (3 Detik) -->
+                    <div id="loadingOverlay" class="absolute inset-0 bg-black/60 backdrop-blur-md hidden flex-col items-center justify-center p-4 z-20">
+                        <div class="w-14 h-14 relative flex items-center justify-center mb-3">
+                            <div class="absolute inset-0 rounded-full border-4 border-rose-500/20 border-t-rose-500 animate-spin"></div>
+                            <i class="fas fa-heart text-rose-500 text-xl animate-pulse"></i>
+                        </div>
+                        <p id="loadingStatusText" class="text-rose-200 font-medium text-xs tracking-wide">Membuka kenangan manis...</p>
+                        <!-- Progress Bar 3 Detik -->
+                        <div class="w-3/4 bg-white/20 h-1.5 rounded-full mt-3 overflow-hidden">
+                            <div id="progressBar" class="bg-gradient-to-r from-rose-500 to-pink-500 h-full w-0 transition-all duration-300 ease-linear"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Dynamic Title & Description per Photo -->
+                <div class="min-h-[60px] mb-5">
+                    <h3 id="papTitle" class="font-serif font-bold text-lg sm:text-xl text-white mb-1">Foto #1: Senyum Favoritku</h3>
+                    <p id="papDesc" class="text-rose-200/80 text-xs sm:text-sm font-light">Setiap kali lihat senyumanmu di foto ini, hariku langsung terasa jauh lebih cerah.</p>
+                </div>
+
+                <!-- Reveal Button Action -->
+                <div class="flex flex-col gap-2">
+                    <button id="revealBtn" onclick="triggerPapReveal()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-medium text-xs sm:text-sm shadow-lg shadow-rose-900/40 active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-sparkles"></i>
+                        <span>PAP yang selalu ku nanti ✨</span>
+                    </button>
+
+                    <!-- Next Step Button (Hidden until photo revealed) -->
+                    <button id="nextPapBtn" onclick="nextPapPhoto()" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs sm:text-sm shadow-lg shadow-emerald-900/40 active:scale-95 transition-all hidden items-center justify-center gap-2">
+                        <span id="nextPapBtnText">Lanjut ke Foto Berikutnya</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             SESI 4: PHOTO STRIP 3D & SURAT CINTA
+             ========================================== -->
+        <section id="session4" class="session-container hidden w-full max-w-sm sm:max-w-md mx-auto">
+            
+            <div class="text-center mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-900/60 text-rose-200 text-[11px] font-medium border border-rose-500/30 animate-pulse">
+                    <i class="fas fa-sync-alt text-xs"></i> Klik foto / tombol untuk membalikkan ke Surat Cinta
+                </span>
+            </div>
+
+            <!-- 3D Card Container -->
+            <div class="perspective-1000 w-full">
+                <div id="flipperCard" class="flipper relative w-full cursor-pointer">
+                    
+                    <!-- SISI DEPAN: PHOTO STRIP FISIK -->
+                    <div class="front-face w-full glass-paper rounded-2xl p-4 sm:p-5 flex flex-col items-center relative overflow-hidden border border-white">
+                        
+                        <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-7 -rotate-2 z-20"></div>
+
+                        <!-- Header Photo Strip (EDIT JUDUL DI SINI DI VS CODE) -->
+                        <div class="text-center mt-2 mb-3">
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-rose-950 tracking-wider uppercase">MY FAVORITE PERSON</h3>
+                            <p class="text-[10px] text-rose-800 tracking-widest font-mono">01 AUGUST • MEMORIES</p>
+                        </div>
+
+                        <!-- Photo Grid Strip (3 Vertical Photos - Otomatis terhubung dengan Foto Sesi PAP) -->
+                        <div class="w-full flex flex-col gap-3 my-1">
+                            
+                            <div class="bg-white p-2 rounded-lg shadow-sm border border-rose-100 relative group overflow-hidden">
+                                <div class="aspect-[4/3] w-full overflow-hidden rounded bg-rose-50">
+                                    <img id="stripImg1" src="1.jpeg" alt="Foto Strip 1" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <span class="absolute bottom-3 right-3 bg-black/50 text-white text-[9px] px-1.5 py-0.5 rounded font-mono">#01</span>
+                            </div>
+
+                            <div class="bg-white p-2 rounded-lg shadow-sm border border-rose-100 relative group overflow-hidden">
+                                <div class="aspect-[4/3] w-full overflow-hidden rounded bg-rose-50">
+                                    <img id="stripImg2" src="2.jpeg" alt="Foto Strip 2" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <span class="absolute bottom-3 right-3 bg-black/50 text-white text-[9px] px-1.5 py-0.5 rounded font-mono">#02</span>
+                            </div>
+
+                            <div class="bg-white p-2 rounded-lg shadow-sm border border-rose-100 relative group overflow-hidden">
+                                <div class="aspect-[4/3] w-full overflow-hidden rounded bg-rose-50">
+                                    <img id="stripImg3" src="3.jpeg" alt="Foto Strip 3" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <span class="absolute bottom-3 right-3 bg-black/50 text-white text-[9px] px-1.5 py-0.5 rounded font-mono">#03</span>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3 mb-1 text-center font-hand text-lg sm:text-xl text-rose-900 font-bold">
+                            Forever & Always With You ❤️
+                        </div>
+                    </div>
+
+
+                    <!-- SISI BELAKANG: SURAT CINTA (EDIT ISI SURAT KAMU DI SINI DI VS CODE) -->
+                    <div class="back-face absolute inset-0 w-full h-full glass-paper rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-white">
+                        
+                        <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-7 rotate-3 z-20"></div>
+
+                        <div class="flex-grow flex flex-col overflow-hidden pt-2">
+                            <div class="flex justify-between items-center border-b border-rose-200 pb-2 mb-3">
+                                <div class="flex items-center gap-2 text-rose-900">
+                                    <i class="fas fa-envelope-open-text text-base"></i>
+                                    <span class="font-serif font-bold text-sm tracking-wide">Surat Untuk Perempuan Tercinta</span>
+                                </div>
+                                <span class="text-[10px] font-mono text-rose-700">1 AGUSTUS</span>
+                            </div>
+
+                            <!-- ISI SURAT CINTA - SILAKAN UBAH PARAGRAF DI BAWAH INI SUSAU DESAIN KAMU -->
+                            <div class="custom-scrollbar overflow-y-auto font-serif text-xs sm:text-sm text-rose-950 leading-relaxed space-y-3 pr-2 my-auto italic">
+                                <p>Haii sayanggkuu,</p>
+                                <p>Happy national girlfriend day yaa, aku ngerayain hal kecil kecilan di hari khusus ini karna bagiku setiap momen harus dirayain, dan mau bilang terimakasih banyak karena udah hadir dan bertahan disisiku.</p>
+                                <p>Setiap hari jadi spesiall karna kamuu🫶 kamu juga bukan cuma sekedar pasangan, tapi juga sahabat terbaik, tempat aku pulang disaat dunia tidak berpihak padaku, dan kamu jadi alasan utama aku selalu bersyukur setiap harinya ga abis abis.</p>
+                                <p>Semoga kedepannya kita terus buat kenangan-kenangan manis baru, pengalaman, dan berbagi cerita susah sedih senengnya, banyakin pap ga sekali lihatnya🥰 Tetap jadi dirimu yang penyayang🫶🫶💝</p>
+                                <p>dan kedepannya kita terus bersamaan, jangan bosen bosenn yaa💝, dan dilancarkan rezeki kitaa💝</p>
+                                <p>I love you so much my baby🫶🫶💝</p>
+                                <p class="font-bold text-right not-italic pt-2 text-rose-900">Dengan Seluruh Cintaku ❤️</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-rose-200 pt-3 mt-2 flex items-center justify-between text-rose-800 text-[11px]">
+                            <span>1 Agustus 2026</span>
+                            <span class="font-hand text-base font-bold text-rose-900">With Love</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Controls Outside 3D Card -->
+            <div class="mt-5 flex flex-col gap-2.5">
+                <button id="downloadBtn" onclick="downloadPhotoStrip(event)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-medium text-xs sm:text-sm shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <i class="fas fa-download"></i>
+                    <span id="downloadBtnText">Download Photo Strip ✨</span>
+                </button>
+
+                <button onclick="toggleFlip()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-medium text-xs sm:text-sm shadow-lg shadow-rose-950/50 flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <i class="fas fa-sync-alt"></i>
+                    <span id="flipBtnText">Balikkan Ke Surat Cinta</span>
+                </button>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button onclick="goToSession(3)" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-rose-200 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5">
+                        <i class="fas fa-arrow-left"></i> Lihat PAP Lagi
+                    </button>
+                    <button onclick="goToSession(2)" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-rose-200 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5">
+                        <i class="fas fa-crown"></i> Ucapan
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer simple -->
+    <footer class="relative z-10 text-center py-3 text-[11px] text-rose-300/60 font-light">
+        Made with ❤️ for National Girlfriend Day
+    </footer>
+
+
+    <!-- JAVASCRIPT ENGINE & CONTROLLER -->
+    <script>
+        // State Navigation & PAP Reveal Counter
+        let currentSession = 1;
+        let isFlipped = false;
+        let currentPapIndex = 1;
+
+        // Data Judul & Deskripsi Tiap Foto PAP (SILAKAN EDIT TEKS DI SINI DI VS CODE)
+        const papData = [
+            {
+                title: "Foto #1: Senyum Favoritku",
+                desc: "Setiap kali lihat senyumanmu di foto ini, hariku langsung terasa jauh lebih cerah."
+            },
+            {
+                title: "Foto #2: Momen Paling Manis",
+                desc: "Foto ini selalu berhasil bikin aku senyum-senyum sendiri kalau lagi kangen."
+            },
+            {
+                title: "Foto #3: Bidadari Kesayanganku",
+                desc: "Terima kasih sudah selalu jadi sosok yang cantik luar dan dalam buat aku."
+            }
+        ];
+
+        // Switch Session Engine
+        function goToSession(sessionNumber) {
+            const s1 = document.getElementById('session1');
+            const s2 = document.getElementById('session2');
+            const s3 = document.getElementById('session3');
+            const s4 = document.getElementById('session4');
+
+            [s1, s2, s3, s4].forEach(s => {
+                s.classList.add('hidden');
+                s.style.opacity = '0';
+                s.style.transform = 'translateY(15px)';
+            });
+
+            let target = s1;
+            if (sessionNumber === 2) target = s2;
+            if (sessionNumber === 3) target = s3;
+            if (sessionNumber === 4) target = s4;
+
+            target.classList.remove('hidden');
+            setTimeout(() => {
+                target.style.opacity = '1';
+                target.style.transform = 'translateY(0)';
+            }, 50);
+
+            currentSession = sessionNumber;
+
+            // Auto Trigger Music
+            if (sessionNumber === 2 && !isPlaying) {
+                initAudio();
+            }
+        }
+
+        // Trigger Loading & Unblur Animation (3 Detik)
+        function triggerPapReveal() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const progressBar = document.getElementById('progressBar');
+            const revealBtn = document.getElementById('revealBtn');
+            const lockOverlay = document.getElementById('lockOverlay');
+
+            revealBtn.disabled = true;
+            revealBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // Show Loading Screen
+            loadingOverlay.classList.remove('hidden');
+            loadingOverlay.classList.add('flex');
+
+            // Animate Progress Bar 3 Seconds
+            let progress = 0;
+            progressBar.style.width = '0%';
+            
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                }
+            }, 300);
+
+            // Finish Reveal after 3000ms (3 Detik)
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+                loadingOverlay.classList.remove('flex');
+                lockOverlay.classList.add('hidden');
+
+                // Unblur Current Image
+                const currentImg = document.getElementById(`papImage${currentPapIndex}`);
+                currentImg.classList.remove('image-blurred');
+                currentImg.classList.add('image-revealed');
+
+                // Hide Reveal Button & Show Next Button
+                revealBtn.classList.add('hidden');
+                
+                const nextPapBtn = document.getElementById('nextPapBtn');
+                const nextPapBtnText = document.getElementById('nextPapBtnText');
+
+                if (currentPapIndex < 3) {
+                    nextPapBtnText.innerText = "Lanjut ke Foto Berikutnya";
+                } else {
+                    nextPapBtnText.innerText = "Buka Photo Strip & Surat Cinta ✨";
+                }
+
+                nextPapBtn.classList.remove('hidden');
+                nextPapBtn.classList.add('flex');
+
+            }, 3000);
+        }
+
+        // Go to Next PAP Photo
+        function nextPapPhoto() {
+            if (currentPapIndex < 3) {
+                // Hide Current Photo
+                document.getElementById(`papImage${currentPapIndex}`).classList.add('hidden');
+                
+                currentPapIndex++;
+
+                // Show Next Photo
+                const nextImg = document.getElementById(`papImage${currentPapIndex}`);
+                nextImg.classList.remove('hidden');
+
+                // Reset Lock Overlay & Buttons
+                document.getElementById('lockOverlay').classList.remove('hidden');
+                
+                const revealBtn = document.getElementById('revealBtn');
+                revealBtn.disabled = false;
+                revealBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'hidden');
+
+                document.getElementById('nextPapBtn').classList.add('hidden');
+
+                // Update Texts
+                document.getElementById('papCounterText').innerText = `Foto ${currentPapIndex} dari 3`;
+                document.getElementById('papTitle').innerText = papData[currentPapIndex - 1].title;
+                document.getElementById('papDesc').innerText = papData[currentPapIndex - 1].desc;
+
+            } else {
+                // Selesai Foto ke-3 -> Masuk ke Sesi 4 (Photostrip)
+                syncPapToPhotostrip();
+                goToSession(4);
+            }
+        }
+
+        // Sync Foto PAP ke Photo Strip Sesi 4
+        function syncPapToPhotostrip() {
+            document.getElementById('stripImg1').src = document.getElementById('papImage1').src;
+            document.getElementById('stripImg2').src = document.getElementById('papImage2').src;
+            document.getElementById('stripImg3').src = document.getElementById('papImage3').src;
+        }
+
+        // Toggle 3D Flip Card
+        function toggleFlip() {
+            const flipperCard = document.getElementById('flipperCard');
+            const flipBtnText = document.getElementById('flipBtnText');
+            
+            isFlipped = !isFlipped;
+
+            if (isFlipped) {
+                flipperCard.classList.add('flipped');
+                flipBtnText.innerText = "Lihat Foto Depan";
+            } else {
+                flipperCard.classList.remove('flipped');
+                flipBtnText.innerText = "Balikkan Ke Surat Cinta";
+            }
+        }
+
+        // Click Event on 3D Card
+        document.getElementById('flipperCard').addEventListener('click', function(e) {
+            toggleFlip();
+        });
+
+        // Function to Download Photo Strip as PNG image
+        function downloadPhotoStrip(e) {
+            if (e) e.stopPropagation();
+            const photoStrip = document.querySelector('.front-face');
+            const btn = document.getElementById('downloadBtn');
+            const btnText = document.getElementById('downloadBtnText');
+
+            if (!photoStrip || typeof html2canvas === 'undefined') {
+                if (btnText) btnText.innerText = "Gagal, muat ulang halaman";
+                return;
+            }
+
+            btn.disabled = true;
+            btnText.innerText = "Mengunduh Photo Strip...";
+
+            html2canvas(photoStrip, {
+                useCORS: true,
+                scale: 2,
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'photostrip-memories.png';
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                btn.disabled = false;
+                btnText.innerText = "Download Photo Strip ✨";
+            }).catch(err => {
+                console.error("Error generating photo strip image:", err);
+                btn.disabled = false;
+                btnText.innerText = "Gagal Download, Coba Lagi";
+            });
+        }
+
+
+        // ==========================================
+        // AUDIO SYNTHESIZER (No External File Needed)
+        // ==========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let timerId = null;
+
+        function initAudio() {
+            if (isPlaying) return;
+            
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                isPlaying = true;
+                document.getElementById('musicText').innerText = "Musik Nyala";
+                document.getElementById('musicIcon').className = "fas fa-heart text-rose-400 animate-ping";
+
+                const notes = [
+                    261.63, 329.63, 392.00, 523.25, 
+                    293.66, 349.23, 440.00, 587.33, 
+                    329.63, 392.00, 493.88, 659.25  
+                ];
+                let noteIdx = 0;
+
+                timerId = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(notes[noteIdx], audioCtx.currentTime);
+                    
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.8);
+
+                    noteIdx = (noteIdx + 1) % notes.length;
+                }, 800);
+
+            } catch(e) {
+                console.log("Audio Context Error", e);
+            }
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                isPlaying = false;
+                if (timerId) clearInterval(timerId);
+                if (audioCtx) audioCtx.close();
+                document.getElementById('musicText').innerText = "Putar Musik";
+                document.getElementById('musicIcon').className = "fas fa-music text-rose-400";
+            } else {
+                initAudio();
+            }
+        }
+
+
+        // ==========================================
+        // CANVAS PARTICLE ENGINE (Floating Hearts)
+        // ==========================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class HeartParticle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 20;
+                this.size = Math.random() * 12 + 8;
+                this.speedY = Math.random() * 1.2 + 0.5;
+                this.speedX = Math.sin(Math.random() * Math.PI) * 0.8;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.color = `hsla(${Math.random() * 30 + 340}, 80%, 70%, ${this.opacity})`;
+            }
+
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                let topCurveHeight = this.size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                ctx.bezierCurveTo(0, 0, -this.size / 2, 0, -this.size / 2, topCurveHeight);
+                ctx.bezierCurveTo(-this.size / 2, (this.size + topCurveHeight) / 2, 0, this.size, 0, this.size);
+                ctx.bezierCurveTo(0, this.size, this.size / 2, (this.size + topCurveHeight) / 2, this.size / 2, topCurveHeight);
+                ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, topCurveHeight);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 15), 35);
+            for (let i = 0; i < count; i++) {
+                particles.push(new HeartParticle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+    </script>
+</body>
+</html>
